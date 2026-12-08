@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestane Çocuk Evi</title>
+<meta name="claude:search" content="Bir anaokulu ve kreş için tek sayfalık demo web sitesi. Bahçesinde büyük bir kestane ağacı olan illüstre bir okul sahnesiyle açılır; günlük program, yaş grupları, haftalık yemek menüsü, ücretler, sık sorulan sorular ve ön görüşme formu içerir. Yeşil, güneş sarısı ve domates kırmızısı renklerle, yuvarlak ve sıcak yazı tipleriyle tasarlanmış okul öncesi kurum sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: warm, playful but trustworthy for parents choosing a school
+   IDEA a picture-book garden: the school's big chestnut tree, and children growing like plants (tomurcuk, filiz, fidan, ağaç)
+   PICTURE a full-width illustrated scene of the house, the chestnut tree with a swing, fence and flowers; night version in dark theme
+   COLOUR white ground, leaf green dominant, sunflower yellow support, tomato red accent
+   TYPE Fredoka (rounded, like a children's book cover) + Nunito
+   LAYOUT laptop: title left with key facts right, scene full width beneath; phone: title, scene, facts, then sections stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1f18);--ink:light-dark(#1a2a21,#ecf3ee);--mute:light-dark(#4d5e54,#a9bcb0);
+--green:light-dark(#1d7a4e,#5fcf93);--deep:light-dark(#145c3a,#0a1912);--sun:#ffc83d;--red:light-dark(#d9482f,#ff7d60);
+--soft:light-dark(#eef7f1,#16302440);--panel:light-dark(#ffffff,#16291f);--line:light-dark(#d3e5d9,#2b4a3b);
+--sky1:light-dark(#8fd3f4,#0c1a33);--sky2:light-dark(#e3f5ff,#24365a);--hill1:light-dark(#a7dca0,#1f3b2c);--hill2:light-dark(#6fbf6a,#173226);
+--leaf1:light-dark(#2f8f4e,#1f5c37);--leaf2:light-dark(#46a85a,#2a7044);--leaf3:light-dark(#6cc26a,#378a52);--orb:light-dark(#ffd54a,#f3f0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:600}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;margin-bottom:14px}
+h3{font-size:22px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--green)}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 17px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--red);color:#fff}
+.btn.sec{border-color:var(--green);color:var(--green);background:transparent}
+.btn:hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 22px Fredoka,sans-serif;flex:none}
+.logo svg{width:38px;height:38px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a:first-child{margin-left:auto}
+nav a{flex:none;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+nav a:hover{background:var(--soft)}
+.bar .btn{flex:none;min-height:44px}
+/* hero */
+.hero{padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.facts{display:grid;grid-template-columns:auto auto auto;gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
+.facts div{background:var(--panel);padding:16px}
+.facts b{display:block;font:600 clamp(20px,2.1vw,26px) Fredoka,sans-serif;color:var(--green);white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.scene{position:relative;height:clamp(260px,36vw,460px);margin-inline:calc(-1*max(5vw,16px))}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* day */
+.soft{background:var(--soft)}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.day time{font:600 26px Fredoka,sans-serif;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.day li b{display:block;font-size:18px}
+.day li span{color:var(--mute);font-size:16px}
+.note{font-size:14px;color:var(--mute)}
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.g{border:2px solid var(--line);border-radius:22px;padding:20px;background:var(--panel);display:flex;flex-direction:column}
+.g svg{width:100%;height:120px;margin-bottom:10px}
+.g .age{font-weight:800;color:var(--red);font-size:15px}
+.g p{font-size:16px;color:var(--mute);margin:8px 0 0}
+.g ul{margin:12px 0 0;padding-left:18px;font-size:15px}
+/* menu */
+.green{background:var(--deep);color:#ecf6ef}
+.green .lead,.green .note{color:#b9d6c4}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.tbl{background:var(--panel);color:var(--ink);border-radius:20px;padding:8px 18px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;color:var(--mute);font-weight:800}
+td:first-child{font-weight:800;color:var(--green);white-space:nowrap}
+/* safety + fees */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ticks{list-style:none;padding:0;margin:16px 0 0}
+.ticks li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0}
+.ticks svg{width:26px;height:26px;margin-top:2px}
+.fees{display:grid;gap:14px;margin-top:16px}
+.fee{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border:2px solid var(--line);border-radius:18px;padding:16px 20px}
+.fee b{font-size:18px}
+.fee small{display:block;color:var(--mute);font-size:15px}
+.fee .p{font:600 28px Fredoka,sans-serif;white-space:nowrap}
+.fee.main{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--panel))}
+/* faq */
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;list-style-position:outside}
+details p{color:var(--mute)}
+/* form */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+form{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:800;font-size:15px}
+input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
+.err{color:var(--red);font-size:14px;font-weight:700;min-height:1em}
+.ok{background:color-mix(in srgb,var(--green) 12%,var(--panel));border:2px solid var(--green);border-radius:18px;padding:18px 20px}
+.contact{display:grid;gap:14px;margin-top:20px}
+.contact div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px}
+.contact dt,.contact .k{font-weight:800}
+footer{background:var(--deep);color:#cfe3d6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#fff}
+@media(max-width:1000px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}nav a:first-child{margin-left:0}}
+@media(max-width:760px){.day,.menu,.two,.visit{grid-template-columns:minmax(0,1fr)}.bar{flex-wrap:wrap;gap:8px 12px}nav{order:3;flex-basis:100%;margin-inline:-8px}.bar .btn{margin-left:auto}}
+@media(max-width:600px){.groups{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.facts b{font-size:22px}.facts div{padding:12px}
+table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:800;color:var(--mute)}.stack td:first-child{display:block;font-size:17px}.stack td:first-child::before{content:none}.logo{font-size:18px}.logo svg{width:32px;height:32px}.bar .btn{padding:0 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swing{animation:none!important}}
+.swing{transform-origin:400px 168px;animation:sw 3.4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Kestane Çocuk Evi ana sayfa">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="#8a4b22"/><path d="M8 20a12 12 0 0 1 24 0z" fill="#c8833f"/><path d="M20 9c0-4 3-6 6-6-1 3-3 5-6 6z" fill="var(--green)"/><circle cx="15" cy="26" r="2.4" fill="#fff" opacity=".5"/></svg>
+      Kestane Çocuk Evi
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#gun">Bir günümüz</a><a href="#gruplar">Yaş grupları</a><a href="#menu">Yemek</a><a href="#ucret">Ücretler</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn pri" href="#gorusme">Ön görüşme</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Moda'da, bahçeli bir evde büyüyen çocuklar</h1>
+        <p class="lead" style="margin-top:16px">18 ay ile 6 yaş arası çocuklar için anaokulu. Günün büyük kısmı oyunla, bahçede ve küçük gruplarla geçiyor; yemekler kendi mutfağımızda her sabah pişiyor.</p>
+        <div class="cta"><a class="btn pri" href="#gorusme">Okulu gelip görün</a><a class="btn sec" href="#gun">Bir günümüz nasıl geçer?</a></div>
+      </div>
+      <div class="facts" aria-label="Kısa bilgiler">
+        <div><b>07:30</b><span>Açılış; kapanış 18:30</span></div>
+        <div><b>1 : 6</b><span>Öğretmen / çocuk</span></div>
+        <div><b>650 m²</b><span>Bahçe</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scene"><svg id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bahçede büyük bir kestane ağacı, ağaca asılı salıncakta sallanan bir çocuk, kırmızı çatılı okul binası ve çitler"></svg></div>
+</section>
+
+<section class="band soft" id="gun">
+  <div class="wrap day">
+    <div>
+      <h2>Bir günümüz</h2>
+      <p class="lead">Her gün aynı ritimde ilerler; çocuklar sırada ne olduğunu bildikleri için kendilerini güvende hisseder.</p>
+      <p class="note">Program yaş gruplarına göre küçük farklarla uygulanır. Uyku saati 2–4 yaş grupları içindir; büyükler bu sürede sessiz etkinlik yapar.</p>
+    </div>
+    <ol id="plan"></ol>
+  </div>
+</section>
+
+<section class="band" id="gruplar">
+  <div class="wrap">
+    <h2>Yaş grupları</h2>
+    <p class="lead">Her grupta en fazla 12 çocuk ve iki öğretmen var. Gruplar, çocuğun gelişimine göre yıl içinde değişebilir.</p>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band green" id="menu">
+  <div class="wrap menu">
+    <div>
+      <h2>Bu haftanın menüsü</h2>
+      <p class="lead">Yemekler okulun mutfağında, diyetisyen onaylı aylık plana göre pişiyor. Hazır gıda ve şekerli içecek yok.</p>
+      <p class="note">Alerji ve özel beslenme ihtiyaçları için ayrı tabak hazırlanır. Menü her cuma veli grubuna gönderilir.</p>
+    </div>
+    <div class="tbl scroll"><table class="stack" id="food"><thead><tr><th>Gün</th><th>Kahvaltı</th><th>Öğle</th><th>İkindi</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="ucret">
+  <div class="wrap two">
+    <div>
+      <h2>Güvenlik ve sağlık</h2>
+      <ul class="ticks" id="safe"></ul>
+    </div>
+    <div>
+      <h2>Ücretler</h2>
+      <p class="lead">2026–2027 eğitim yılı, aylık. Yemek, kırtasiye ve İngilizce dahildir.</p>
+      <div class="fees" id="fees"></div>
+      <p class="note" style="margin-top:12px">Kardeş indirimi %10. Kayıt sırasında bir aylık ücret depozito olarak alınır ve son ay düşülür.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="sss">
+  <div class="wrap two">
+    <div>
+      <h2>Velilerin sık sorduğu sorular</h2>
+      <p class="lead">Burada cevabını bulamadığınız her şeyi ön görüşmede konuşabiliriz.</p>
+    </div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band" id="gorusme">
+  <div class="wrap visit">
+    <div id="iletisim">
+      <h2>Okulu gelip görün</h2>
+      <p class="lead">Ön görüşmeler hafta içi 10:00–12:00 arasında, çocuklar bahçedeyken yapılır. Yaklaşık 45 dakika sürer; çocuğunuzu da getirebilirsiniz.</p>
+      <dl class="contact">
+        <div><dt>Adres</dt><dd style="margin:0">Moda Cd. Kestane Sk. No: 14, Kadıköy / İstanbul</dd></div>
+        <div><dt>Telefon</dt><dd style="margin:0"><a href="tel:+902165550142">0216 555 01 42</a></dd></div>
+        <div><dt>WhatsApp</dt><dd style="margin:0"><a href="https://wa.me/905555550142">0555 555 01 42</a></dd></div>
+        <div><dt>E-posta</dt><dd style="margin:0">merhaba@kestanecocukevi.com</dd></div>
+      </dl>
+    </div>
+    <div id="formbox">
+      <form id="f" novalidate>
+        <h3>Ön görüşme talebi</h3>
+        <div class="row">
+          <label for="ad">Adınız soyadınız<input id="ad" name="ad" autocomplete="name" required></label>
+          <label for="tel">Telefon<input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></label>
+        </div>
+        <div class="row">
+          <label for="dogum">Çocuğun doğum ayı<input id="dogum" name="dogum" type="month" required></label>
+          <label for="gun2">Size uygun gün<select id="gun2" name="gun2"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option></select></label>
+        </div>
+        <label for="not">Bilmemizi istediğiniz bir şey var mı?<textarea id="not" name="not" placeholder="Alerji, uyum süreci, başlamak istediğiniz tarih…"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn pri" type="submit">Görüşme talebi gönder</button>
+        <p class="note" style="margin:0">Bu bir demo formdur; talepler bir yere gönderilmez.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:32px">
+  <div class="wrap">
+    <span>Kestane Çocuk Evi, Moda, Kadıköy</span>
+    <span>Hafta içi 07:30–18:30</span>
+    <a href="#gorusme">Ön görüşme talebi</a>
+    <span>Demo site: okul adı, adres, telefon, fiyat ve menü örnek içeriktir.</span>
+  </div>
+</footer>
+
+<script>
+{
+const plan=[
+['07:30','Karşılama ve serbest oyun','Çocuklar sınıf kapısında öğretmenine teslim edilir.'],
+['09:00','Kahvaltı','Hep birlikte, kendi tabağını hazırlamayı öğrenerek.'],
+['09:45','Sabah çemberi','Sohbet, takvim, hava durumu ve günün planı.'],
+['10:15','Atölye','Gün gün değişir: resim, müzik, drama, mutfak ya da bilim.'],
+['11:15','Bahçe saati','Yağmurda bile, uygun kıyafetle dışarıdayız.'],
+['12:15','Öğle yemeği',''],
+['13:00','Uyku ve dinlenme','Her çocuğun kendi yatağı ve nevresimi var.'],
+['15:00','İkindi kahvaltısı',''],
+['15:30','İngilizce oyun saati','Şarkı ve oyunla; ders gibi değil.'],
+['16:30','Bahçe ve kitap köşesi',''],
+['17:30','Teslim','18:30\'a kadar, isim kartıyla.']];
+document.getElementById('plan').innerHTML=plan.map(([t,a,b])=>`<li><time>${t}</time><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div></li>`).join('');
+
+/* plant drawings: growth stage 0..3 */
+const plant=(n,c)=>{
+  const soil=`<ellipse cx="100" cy="108" rx="70" ry="9" fill="#8a5a33" opacity=".85"/>`;
+  const h=[28,48,70,92][n];
+  let s=`<path d="M100 106 C100 ${106-h*.5} 100 ${106-h*.8} 100 ${106-h}" stroke="#3f7a3a" stroke-width="${3+n*1.6}" fill="none" stroke-linecap="round"/>`;
+  if(n===0)s+=`<path d="M100 74c-10-8-8-22 0-28 8 6 10 20 0 28z" fill="${c}"/>`;
+  if(n>=1)s+=`<path d="M100 ${106-h*.55}c-16-2-26-12-26-24 14 0 24 8 26 24z" fill="#58b05a"/><path d="M100 ${106-h*.7}c16-2 26-12 26-24-14 0-24 8-26 24z" fill="#46a050"/>`;
+  if(n===1)s+=`<circle cx="100" cy="${106-h}" r="7" fill="${c}"/>`;
+  if(n>=2){const r=n===2?26:40;s+=`<circle cx="100" cy="${106-h-r*.3}" r="${r}" fill="#3f9a50"/><circle cx="${100-r*.5}" cy="${106-h}" r="${r*.7}" fill="#56b25e"/><circle cx="${100+r*.55}" cy="${106-h+4}" r="${r*.65}" fill="#2f8a45"/>`;
+    for(let i=0;i<n+1;i++)s+=`<circle cx="${84+i*(32/(n))}" cy="${106-h-4+(i%2)*14}" r="5" fill="${c}"/>`}
+  return `<svg viewBox="0 0 200 120" aria-hidden="true">${soil}${s}</svg>`};
+const groups=[
+['Tomurcuklar','18–30 ay','#e2553b','İlk kez evden ayrılan çocuklar için yumuşak bir başlangıç. Uyum haftası veliyle birlikte geçer.',['Tuvalet eğitimi desteği','Sabah ve öğleden sonra uyku','Duyusal oyun köşesi']],
+['Filizler','2,5–3,5 yaş','#ffb31a','Konuşmanın hızlandığı yaş. Şarkılar, parmak oyunları ve ilk arkadaşlıklar.',['Kendi kendine yemek','Müzik ve ritim','Kum ve su oyunu']],
+['Fidanlar','3,5–4,5 yaş','#d9482f','Soruların bitmediği yaş. Küçük projelerle merak edileni birlikte araştırıyoruz.',['Haftalık proje','Mutfak atölyesi','Bahçede ekim ve hasat']],
+['Kestaneler','4,5–6 yaş','#8a4b22','İlkokula hazırlık: dikkat, sıra bekleme, kalem tutma ve kendini ifade etme.',['Okula hazırlık programı','Müze ve kütüphane gezileri','Satranç ve drama']]];
+document.getElementById('groups').innerHTML=groups.map(([n,a,c,d,l],i)=>`<article class="g">${plant(i,c)}<span class="age">${a}</span><h3>${n}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const food=[
+['Pazartesi','Haşlanmış yumurta, beyaz peynir, domates, tam buğday ekmek','Mercimek çorbası, tavuklu sebze sote, bulgur pilavı','Elmalı kek, süt'],
+['Salı','Menemen, zeytin, salatalık, ekmek','Kıymalı ıspanak, yoğurt, makarna','Mevsim meyvesi, galeta'],
+['Çarşamba','Ballı yulaf lapası, muz','Ezogelin çorbası, fırında köfte, patates püresi','Ayran, peynirli poğaça'],
+['Perşembe','Kaşarlı tost, havuç dilimleri','Zeytinyağlı taze fasulye, pirinç pilavı, cacık','Sütlaç'],
+['Cuma','Peynir, ceviz, pekmez, ekmek','Fırında balık, mevsim salatası, bulgur','Ev yapımı kurabiye, ıhlamur']];
+document.querySelector('#food tbody').innerHTML=food.map(r=>`<tr>${r.map((v,i)=>`<td data-l="${['Gün','Kahvaltı','Öğle','İkindi'][i]}">${v}</td>`).join('')}</tr>`).join('');
+
+const tick=`<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--green)"/><path d="M7.5 13.5l3.6 3.6 7.4-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const safe=[
+['Kartlı teslim','Çocuk yalnızca veli listesinde kayıtlı ve kartı olan kişiye teslim edilir.'],
+['Kapalı giriş','Bina girişi tek kapıdan, görevli kontrolünde; bahçe çitle çevrili.'],
+['İlk yardım','Tüm öğretmen ve personel ilk yardım eğitimi alır, sertifikaları her yıl yenilenir.'],
+['Günlük bildirim','Yemek, uyku ve gün içinden fotoğraflar her akşam veli uygulamasına düşer.'],
+['Hijyen','Oyuncaklar her gün, sınıflar her akşam temizlenir; ayakkabısız sınıflar.'],
+['Ateşli çocuk','38°C üzerinde veli aranır ve çocuk revirde dinlenir.']];
+document.getElementById('safe').innerHTML=safe.map(([a,b])=>`<li>${tick}<div><b>${a}.</b> ${b}</div></li>`).join('');
+
+const fees=[['Tam gün','07:30–18:30, tüm öğünler','24.500 ₺',1],['Yarım gün','08:30–13:00, kahvaltı ve öğle','16.000 ₺',0],['Kayıt ve materyal','Yılda bir kez','6.500 ₺',0]];
+document.getElementById('fees').innerHTML=fees.map(([a,b,p,m])=>`<div class="fee${m?' main':''}"><div><b>${a}</b><small>${b}</small></div><span class="p">${p}</span></div>`).join('');
+
+const faq=[
+['Uyum süreci nasıl ilerliyor?','İlk hafta veliyle birlikte kısa süreli gelinir, süre her gün biraz uzatılır. Ortalama iki haftada çocuk tam güne geçer; acele etmeyiz.'],
+['Tuvalet eğitimi tamamlanmamış çocuk alıyor musunuz?','Evet. Tomurcuklar ve Filizler gruplarında tuvalet eğitimini aileyle aynı yöntemle birlikte sürdürüyoruz.'],
+['Servis var mı?','Kadıköy, Acıbadem ve Göztepe için servis var. Ücreti mesafeye göre aylık 3.500–5.000 ₺ arasındadır.'],
+['Yaz aylarında açık mısınız?','Temmuz ve ağustosta yaz okulu var: daha çok bahçe, su oyunu ve gezi. Ağustosun son iki haftası kapalıyız.'],
+['Çocuğum hastalanırsa ücret düşüyor mu?','Aylık ücret sabittir; ancak bir ayın tamamı rapor ile gelinmezse yemek ücreti iade edilir.']];
+document.getElementById('faq').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* scene */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let leaves='';for(let i=0;i<46;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd());const x=250+Math.cos(a)*170*d,y=130+Math.sin(a)*95*d;leaves+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(26+rnd()*30).toFixed(1)}" fill="var(--leaf${1+Math.floor(rnd()*3)})"/>`}
+let nuts='';for(let i=0;i<9;i++){nuts+=`<circle cx="${(120+rnd()*260).toFixed(0)}" cy="${(90+rnd()*110).toFixed(0)}" r="6" fill="#8a4b22"/>`}
+let fence='';for(let x=-20;x<1240;x+=34){if(x>560&&x<980)continue;fence+=`<path d="M${x} 340v-52l11-12 11 12v52z" fill="light-dark(#ffffff,#c9d6cf)" stroke="light-dark(#d7cbb5,#7f9488)" stroke-width="2"/>`}
+let flowers='';const fc=['#e2553b','#ffc83d','#ffffff','#f07fb0'];for(let i=0;i<40;i++){const x=rnd()*1200,y=372+rnd()*40,c=fc[i%4];flowers+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><path d="M0 0v-14" stroke="#3f7a3a" stroke-width="2"/><circle cy="-16" r="5" fill="${c}"/><circle cy="-16" r="2" fill="#ffb31a"/></g>`}
+let wins='';for(let i=0;i<3;i++){const x=660+i*96;wins+=`<rect x="${x}" y="244" width="58" height="54" rx="6" fill="light-dark(#bfe7ff,#ffd97a)" stroke="#fff" stroke-width="5"/><path d="M${x+29} 244v54M${x} 271h58" stroke="#fff" stroke-width="3"/>`}
+document.getElementById('scene').innerHTML=`
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<g id="cloud"><ellipse cx="0" cy="0" rx="46" ry="18" fill="light-dark(#ffffff,#3a4c70)"/><circle cx="-14" cy="-12" r="20" fill="light-dark(#ffffff,#3a4c70)"/><circle cx="14" cy="-16" r="24" fill="light-dark(#ffffff,#3a4c70)"/></g></defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<circle cx="1060" cy="86" r="44" fill="var(--orb)"/><circle cx="1060" cy="86" r="64" fill="var(--orb)" opacity=".18"/>
+<use href="#cloud" x="560" y="80"/><use href="#cloud" x="880" y="140" transform="scale(1)" opacity=".85"/><use href="#cloud" x="120" y="50" opacity=".7"/>
+<path d="M0 300C180 240 330 260 520 285S900 230 1200 270V420H0z" fill="var(--hill1)"/>
+<path d="M0 345C240 318 470 330 700 338S1040 322 1200 330V420H0z" fill="var(--hill2)"/>
+${fence}
+<g><rect x="620" y="220" width="340" height="140" rx="4" fill="light-dark(#fff3d6,#e9dcc0)"/><rect x="620" y="220" width="20" height="140" fill="#000" opacity=".06"/>
+<path d="M600 226L790 128 980 226z" fill="var(--red)"/><path d="M790 128 980 226h-24L790 142z" fill="#000" opacity=".12"/>
+<rect x="890" y="140" width="26" height="50" fill="#a0442f"/>
+${wins}
+<rect x="856" y="270" width="64" height="90" rx="30" fill="#2f6d8f"/><circle cx="906" cy="318" r="4" fill="var(--sun)"/>
+<circle cx="790" cy="186" r="20" fill="var(--sun)" stroke="#fff" stroke-width="4"/>
+<text x="790" y="214" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" font-weight="600" fill="#fff" style="paint-order:stroke;stroke:var(--red);stroke-width:3px" aria-hidden="true">KESTANE</text></g>
+<path d="M238 360c4-60 2-130 12-190 6 40 14 70 4 190z" fill="#6b3a1c"/><path d="M250 210c40-20 100-38 150-42" stroke="#6b3a1c" stroke-width="14" fill="none" stroke-linecap="round"/>
+${leaves}${nuts}
+<g class="swing"><path d="M386 168v118M414 168v118" stroke="#5a4636" stroke-width="3"/><rect x="376" y="284" width="48" height="9" rx="3" fill="var(--red)"/>
+<circle cx="400" cy="244" r="15" fill="#e8b48a"/><path d="M386 240c2-14 26-16 28 0-6-6-20-6-28 0z" fill="#3b2a20"/><path d="M386 258h28v28h-28z" fill="var(--sun)" rx="6"/><path d="M392 286l-8 26M408 286l10 24" stroke="#2f6d8f" stroke-width="7" stroke-linecap="round"/></g>
+<ellipse cx="520" cy="372" rx="15" ry="4" fill="#000" opacity=".15"/><circle cx="520" cy="356" r="16" fill="var(--red)"/><path d="M506 352c8 4 20 4 28 0" stroke="#fff" stroke-width="4" fill="none"/>
+${flowers}`;
+
+/* form */
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',e=>{e.preventDefault();
+  const ad=f.ad.value.trim(),tel=f.tel.value.replace(/\D/g,''),dg=f.dogum.value;
+  if(!ad){err.textContent='Adınızı yazın.';f.ad.focus();return}
+  if(tel.length<10){err.textContent='Telefon numarası en az 10 haneli olmalı.';f.tel.focus();return}
+  if(!dg){err.textContent='Çocuğun doğum ayını seçin.';f.dogum.focus();return}
+  err.textContent='';
+  const [y,m]=dg.split('-').map(Number),now=new Date(),mo=(now.getFullYear()-y)*12+(now.getMonth()+1-m);
+  const g=mo<30?'Tomurcuklar':mo<42?'Filizler':mo<54?'Fidanlar':'Kestaneler';
+  const box=document.getElementById('formbox'),ok=document.createElement('div');ok.className='ok';ok.setAttribute('role','status');
+  const h=document.createElement('h3');h.textContent='Talebiniz hazır, '+ad.split(' ')[0];
+  const p=document.createElement('p');p.style.marginTop='10px';p.textContent=`Gerçek sitede bu form okula iletilir ve ${f.gun2.value} için sizi arardık. Çocuğunuz ${Math.floor(mo/12)} yaş ${mo%12} aylık; büyük olasılıkla ${g} grubuna uygun.`;
+  const n=document.createElement('p');n.className='note';n.textContent='Bu bir demo: talep bir yere gönderilmedi.';
+  const b=document.createElement('button');b.className='btn sec';b.type='button';b.textContent='Formu yeniden doldur';b.onclick=()=>{ok.remove();f.hidden=false;f.reset();f.ad.focus()};
+  ok.append(h,p,n,b);f.hidden=true;box.append(ok);
+});
+}
+</script>
+</body>
+</html>
