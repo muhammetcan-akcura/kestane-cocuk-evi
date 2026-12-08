@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { neighborhoods } from "@/lib/data";
 import { SITE_URL } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/hakkimizda", changeFrequency: "monthly", priority: 0.8 },
